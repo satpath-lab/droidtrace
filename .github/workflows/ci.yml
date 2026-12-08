@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy: {matrix: {python: ["3.10", "3.11", "3.12", "3.13"]}}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "${{ matrix.python }}"}
       - run: pip install -e ".[dev,disasm,parquet]"
@@ -26,7 +26,7 @@ jobs:
   plugin:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev cmake pkg-config
       - name: Fetch QEMU plugin header
         run: |
@@ -37,7 +37,7 @@ jobs:
   qemu-patch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Patch applies cleanly to pinned QEMU
         run: |
           curl -sfL https://download.qemu.org/qemu-10.0.3.tar.xz | tar xJ
@@ -46,12 +46,12 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'push'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t droidtrace -f docker/Dockerfile .
   e2e:
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t droidtrace-e2e -f tests/e2e/Dockerfile .
       - name: plugin engine
         run: docker run --rm -v "$PWD":/src:ro droidtrace-e2e sh /src/tests/e2e/run.sh
